@@ -1,0 +1,29 @@
+app = "mcp-watcher"
+primary_region = "lhr"
+
+[build]
+  dockerfile = "Dockerfile"
+
+# Persistent volume for state storage
+[mounts]
+  source = "mcp_watcher_data"
+  destination = "/data"
+
+# No HTTP service — this is a cron-only machine
+# The machine is started by the cron schedule, runs, and exits
+
+[env]
+  STATE_FILE = "/data/state.json"
+  WATCH_REPOS = "modelcontextprotocol/specification,modelcontextprotocol/typescript-sdk,modelcontextprotocol/python-sdk,modelcontextprotocol/servers,anthropics/anthropic-quickstarts,anthropics/claude-code"
+
+# Secrets set via: fly secrets set SMTP_USER=... SMTP_PASS=... NOTIFY_TO=...
+# SMTP_USER    = your SMTP2GO username
+# SMTP_PASS    = your SMTP2GO API key (not password — use the API key)
+# NOTIFY_FROM  = from address (defaults to SMTP_USER)
+# NOTIFY_TO    = your email address
+# GITHUB_TOKEN = optional, increases rate limit from 60 to 5000 req/hr
+
+[[vm]]
+  memory = "256mb"
+  cpu_kind = "shared"
+  cpus = 1
