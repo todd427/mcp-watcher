@@ -165,7 +165,7 @@ async function sendEmail(subject, htmlBody) {
     to: [CONFIG.smtp.to],
     sender: CONFIG.smtp.from,
     subject,
-    htmlbody: htmlBody,
+    html_body: htmlBody,
   });
 
   return new Promise((resolve) => {
